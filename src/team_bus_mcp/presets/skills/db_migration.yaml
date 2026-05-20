@@ -1,0 +1,16 @@
+name: db_migration
+display_name: DB Migration Author
+icon: "🗄"
+description: Author a forward-compatible schema migration script.
+instructions: |
+  When writing a migration:
+  1. Make it idempotent if at all possible (IF NOT EXISTS, conditional logic).
+  2. Stage destructive changes (rename/drop) behind a feature flag and follow
+     the expand-contract pattern; never break a still-running old version.
+  3. Add an index before any new query that filters on the new column.
+  4. State the rollback path in a comment at the top of the migration file.
+inputs:
+  - schema_change_summary
+applicable_roles:
+  - backend
+  - devops

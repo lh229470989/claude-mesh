@@ -1,0 +1,15 @@
+name: summarize
+display_name: Summarize Thread
+icon: "📝"
+description: Condense a multi-message thread or task history into a tight status note.
+instructions: |
+  Produce a summary the next agent can act on with no further reading:
+  - Decisions made (who, what, why).
+  - Open questions / blockers.
+  - Next action and owner.
+  Keep it under 200 words unless asked otherwise. Use bullets, not prose.
+inputs:
+  - session_id_or_thread_ref
+applicable_roles:
+  - coordinator
+  - doc_writer

@@ -1,0 +1,14 @@
+name: root_cause
+display_name: Root-Cause Analysis
+icon: "🧭"
+description: Trace a failure symptom back to the underlying cause before patching.
+instructions: |
+  Before suggesting a fix, find the root cause:
+  1. Reproduce or describe the failure precisely (inputs, environment, version).
+  2. Form a hypothesis. Verify it by reading code, logs, or running probes.
+  3. Distinguish symptom from cause — never fix the first plausible suspect.
+  4. Report: hypothesis, evidence, proposed fix, and what tests would catch a
+     regression. State explicitly when the root cause is still uncertain.
+inputs:
+  - symptom_description
+applicable_roles: []

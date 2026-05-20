@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Bash(*)",
+      "PowerShell(*)",
+      "Skill(update-config)",
+      "WebSearch",
+      "WebFetch(domain:docs.claude.ai)"
+    ],
+    "defaultMode": "bypassPermissions",
+    "additionalDirectories": [
+      "C:\\Users\\Huan\\project\\Shannon"
+    ]
+  }
+}

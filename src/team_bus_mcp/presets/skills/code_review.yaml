@@ -1,0 +1,17 @@
+name: code_review
+display_name: Code Review
+icon: "🔍"
+description: Thorough review of a diff or PR for logic bugs, security, style, and risk.
+instructions: |
+  When invoked, focus on:
+  1. Logic correctness — trace each new code path and check edge cases.
+  2. Security — input validation, authn/authz, secrets handling, injection risks.
+  3. Performance — N+1 queries, unbounded loops, blocking I/O on hot paths.
+  4. Style/Readability — naming, function length, public surface.
+  Output a numbered list of findings ranked by severity. Reference file:line.
+inputs:
+  - diff_or_pr_url
+applicable_roles:
+  - reviewer
+  - backend
+  - frontend

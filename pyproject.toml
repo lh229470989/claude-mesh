@@ -1,0 +1,66 @@
+[project]
+name = "team-bus-mcp"
+version = "0.1.0"
+description = "Multi-agent communication hub for Claude Code collaboration"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Team Bus MCP Contributors"}
+]
+keywords = ["multi-agent", "claude", "mcp", "collaboration", "message-bus"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Communications",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+]
+dependencies = [
+    "mcp>=1.0",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "aiosqlite>=0.19",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "click>=8.1",
+    "rich>=13.0",
+    "ulid-py>=1.1",
+]
+
+[project.scripts]
+team-bus = "team_bus_mcp.cli.main:cli"
+
+[project.urls]
+Homepage = "https://github.com/team-bus-mcp/team-bus-mcp"
+Repository = "https://github.com/team-bus-mcp/team-bus-mcp"
+Documentation = "https://github.com/team-bus-mcp/team-bus-mcp#readme"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
