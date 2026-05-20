@@ -1,4 +1,4 @@
-# team-bus-mcp 产品需求文档 (PRD)
+# claude-mesh 产品需求文档 (PRD)
 
 > 版本：v0.1 (draft)
 > 日期：2026-04-23
@@ -46,8 +46,8 @@
 3. synthesizer 整合结论
 
 ### 场景 C：给他人分享使用
-1. 用户 A 把 team-bus 配置分享给用户 B
-2. 用户 B 执行 `uvx team-bus-mcp` + 复制 `.mcp.json` 片段
+1. 用户 A 把 claude-mesh 配置分享给用户 B
+2. 用户 B 执行 `uvx claude-mesh` + 复制 `.mcp.json` 片段
 3. 5 分钟内即可使用
 
 ---
@@ -113,9 +113,9 @@
   color: "#4A90E2"
   ```
 - 支持的操作：
-  - CLI：`team-bus role add/edit/rm/list`
+  - CLI：`claude-mesh role add/edit/rm/list`
   - Web UI：角色管理页可视化增删改查
-  - 导入/导出：`team-bus role export <name>` 生成可分享的 yaml 片段
+  - 导入/导出：`claude-mesh role export <name>` 生成可分享的 yaml 片段
 - 用户自定义的角色与预设角色等价使用
 
 ### 3.4 F3 — 预设角色模板库
@@ -237,7 +237,7 @@
 ## 4. 非功能需求
 
 ### 4.1 易部署 / 迁移性 (P0)
-- 一条命令启动：`uvx team-bus-mcp` 或 `pipx install team-bus-mcp && team-bus serve`
+- 一条命令启动：`uvx claude-mesh` 或 `pipx install claude-mesh && claude-mesh serve`
 - 零外部依赖（不依赖 Redis / Postgres / Docker）
 - 配置零入门：无 `.mcp.json` 配置片段一键复制即用
 - 跨平台：Windows / macOS / Linux

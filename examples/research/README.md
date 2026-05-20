@@ -1,6 +1,6 @@
 # Research Team Example
 
-Example configuration for a research team using team-bus-mcp.
+Example configuration for a research team using claude-mesh.
 
 ## Team Setup
 

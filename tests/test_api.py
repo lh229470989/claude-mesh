@@ -10,7 +10,7 @@ import pytest
 import pytest_asyncio
 from fastapi.testclient import TestClient
 
-from team_bus_mcp.api.app import create_app
+from claude_mesh.api.app import create_app
 
 
 @pytest.fixture
@@ -87,7 +87,7 @@ class TestRoleRoutes:
     @pytest.mark.asyncio
     async def test_get_role(self, client: TestClient) -> None:
         """Test getting a specific role."""
-        from team_bus_mcp.broker.role_registry import ensure_initialized
+        from claude_mesh.broker.role_registry import ensure_initialized
 
         await ensure_initialized()
         response = client.get("/api/roles/architect")

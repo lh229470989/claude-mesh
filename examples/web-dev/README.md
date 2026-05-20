@@ -1,6 +1,6 @@
 # Web Development Team Example
 
-Example configuration for a web development team using team-bus-mcp.
+Example configuration for a web development team using claude-mesh.
 
 ## Team Setup
 

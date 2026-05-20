@@ -10,7 +10,7 @@ from unittest.mock import AsyncMock, patch
 import pytest
 import pytest_asyncio
 
-from team_bus_mcp.mcp_server.context import ServerContext, get_context
+from claude_mesh.mcp_server.context import ServerContext, get_context
 
 
 @pytest_asyncio.fixture
@@ -64,7 +64,7 @@ class TestMCPServerTools:
     async def test_register_agent(self, server_context: ServerContext) -> None:
         """Test registering an agent."""
         from mcp.types import TextContent
-        from team_bus_mcp.mcp_server.tools.agent_tools import register_agent
+        from claude_mesh.mcp_server.tools.agent_tools import register_agent
 
         result = await register_agent(
             server_context,
@@ -85,7 +85,7 @@ class TestMCPServerTools:
     async def test_list_roles(self, server_context: ServerContext) -> None:
         """Test listing roles."""
         from mcp.types import TextContent
-        from team_bus_mcp.mcp_server.tools.agent_tools import list_roles
+        from claude_mesh.mcp_server.tools.agent_tools import list_roles
 
         server_context.register_session("test-session", "test-agent")
 

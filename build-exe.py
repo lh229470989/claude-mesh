@@ -10,7 +10,7 @@ def sync_web_dist() -> bool:
     """Sync web-dashboard build output to the Python package directory."""
     project_root = Path(__file__).parent.resolve()
     source = project_root / "web-dashboard" / "out"
-    dest = project_root / "src" / "team_bus_mcp" / "web" / "dist"
+    dest = project_root / "src" / "claude_mesh" / "web" / "dist"
 
     if not source.exists():
         print("ERROR: web-dashboard/out/ not found.")
@@ -25,7 +25,7 @@ def sync_web_dist() -> bool:
 
 
 def main() -> None:
-    """Build the team-bus executable."""
+    """Build the claude-mesh executable."""
     if not sync_web_dist():
         sys.exit(1)
 
@@ -37,15 +37,15 @@ def main() -> None:
         subprocess.check_call([sys.executable, "-m", "pip", "install", "pyinstaller"])
 
     # Build using the spec file
-    print("Building team-bus .exe (this may take a few minutes)...")
+    print("Building claude-mesh .exe (this may take a few minutes)...")
     result = subprocess.run(
-        [sys.executable, "-m", "PyInstaller", "--clean", "--noconfirm", "team-bus.spec"],
+        [sys.executable, "-m", "PyInstaller", "--clean", "--noconfirm", "claude-mesh.spec"],
         capture_output=False,
     )
 
     if result.returncode == 0:
-        output_dir = Path("dist/team-bus")
-        exe_path = output_dir / "team-bus.exe"
+        output_dir = Path("dist/claude-mesh")
+        exe_path = output_dir / "claude-mesh.exe"
         print(f"\nBuild successful!")
         print(f"Executable: {exe_path.absolute()}")
         print(f"Output directory: {output_dir.absolute()}")

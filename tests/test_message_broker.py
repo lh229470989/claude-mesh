@@ -10,10 +10,10 @@ from pathlib import Path
 import pytest
 import pytest_asyncio
 
-from team_bus_mcp.broker.message_broker import MessageBroker, get_message_broker
-from team_bus_mcp.storage.db import init_db
-from team_bus_mcp.storage.models import AgentStatus
-from team_bus_mcp.storage.repo import AgentRepo
+from claude_mesh.broker.message_broker import MessageBroker, get_message_broker
+from claude_mesh.storage.db import init_db
+from claude_mesh.storage.models import AgentStatus
+from claude_mesh.storage.repo import AgentRepo
 
 
 @pytest_asyncio.fixture

@@ -8,9 +8,9 @@ from pathlib import Path
 import pytest
 import pytest_asyncio
 
-from team_bus_mcp.storage.db import init_db
-from team_bus_mcp.storage.models import Agent, AgentStatus, Message, Task, TaskPriority, TaskStatus
-from team_bus_mcp.storage.repo import AgentRepo, MessageRepo, TaskRepo
+from claude_mesh.storage.db import init_db
+from claude_mesh.storage.models import Agent, AgentStatus, Message, Task, TaskPriority, TaskStatus
+from claude_mesh.storage.repo import AgentRepo, MessageRepo, TaskRepo
 
 
 @pytest_asyncio.fixture

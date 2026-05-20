@@ -11,12 +11,12 @@ from unittest.mock import AsyncMock, patch
 import pytest
 import pytest_asyncio
 
-from team_bus_mcp.broker.agent_registry import (
+from claude_mesh.broker.agent_registry import (
     HEARTBEAT_TIMEOUT,
     AgentRegistry,
 )
-from team_bus_mcp.storage.db import init_db
-from team_bus_mcp.storage.models import Agent, AgentStatus
+from claude_mesh.storage.db import init_db
+from claude_mesh.storage.models import Agent, AgentStatus
 
 
 @pytest_asyncio.fixture

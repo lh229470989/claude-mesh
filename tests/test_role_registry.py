@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 import pytest_asyncio
 
-from team_bus_mcp.broker.role_model import Role
-from team_bus_mcp.broker.role_registry import RoleLoadError, RoleRegistry, ensure_initialized
+from claude_mesh.broker.role_model import Role
+from claude_mesh.broker.role_registry import RoleLoadError, RoleRegistry, ensure_initialized
 
 
 @pytest.fixture
@@ -282,7 +282,7 @@ class TestEnsureInitialized:
 
         with tempfile.TemporaryDirectory() as tmpdir:
             roles_dir = Path(tmpdir) / "roles"
-            import team_bus_mcp.broker.role_registry as rr
+            import claude_mesh.broker.role_registry as rr
 
             original_get = rr._get_roles_dir
             rr._get_roles_dir = lambda: roles_dir
@@ -301,7 +301,7 @@ class TestEnsureInitialized:
 
         with tempfile.TemporaryDirectory() as tmpdir:
             roles_dir = Path(tmpdir) / "roles"
-            import team_bus_mcp.broker.role_registry as rr
+            import claude_mesh.broker.role_registry as rr
 
             original_get = rr._get_roles_dir
             rr._get_roles_dir = lambda: roles_dir
@@ -341,7 +341,7 @@ onboarding_prompt: "Custom architect"
             )
             original_content = custom_file.read_text(encoding="utf-8")
 
-            import team_bus_mcp.broker.role_registry as rr
+            import claude_mesh.broker.role_registry as rr
 
             original_get = rr._get_roles_dir
             rr._get_roles_dir = lambda: roles_dir

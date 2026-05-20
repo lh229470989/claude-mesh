@@ -1,4 +1,4 @@
-# team-bus-mcp 架构设计文档
+# claude-mesh 架构设计文档
 
 > 版本：v0.1 (draft)
 > 日期：2026-04-23
@@ -19,7 +19,7 @@
  └────────┼─────────────┼─────────────┼─────────────┼─────────────┘
           ▼             ▼             ▼             ▼
    ┌──────────────────────────────────────────────────────┐
-   │                team-bus MCP Server                    │
+   │                claude-mesh MCP Server                    │
    │                                                       │
    │  ┌──────────┐  ┌──────────┐  ┌──────────────────┐    │
    │  │  Tools   │  │ Message  │  │   Role Registry  │    │
@@ -55,7 +55,7 @@
 ## 2. 组件分层
 
 ```
-team_bus_mcp/
+claude_mesh/
 ├── mcp_server/          # MCP 协议层（stdio）
 │   ├── server.py        # 入口，注册所有 tools
 │   └── tools/           # 每个 MCP 工具一个文件
@@ -287,7 +287,7 @@ preset: false        # 是否为官方预设
 version: 1
 ```
 
-JSON Schema 校验文件：`team_bus_mcp/schemas/role.schema.json`
+JSON Schema 校验文件：`claude_mesh/schemas/role.schema.json`
 
 ---
 
@@ -322,7 +322,7 @@ GET  /api/settings
 
 ### 7.1 启动流程
 ```
-uvx team-bus-mcp serve
+uvx claude-mesh serve
   ├─ 加载 ~/.team-bus/roles/ 所有 yaml
   ├─ 初始化 SQLite（若不存在则 migrate）
   ├─ 启动 FastAPI (127.0.0.1:5173)
@@ -335,9 +335,9 @@ uvx team-bus-mcp serve
 ```json
 {
   "mcpServers": {
-    "team-bus": {
+    "claude-mesh": {
       "command": "uvx",
-      "args": ["team-bus-mcp", "mcp"]
+      "args": ["claude-mesh", "mcp"]
     }
   }
 }

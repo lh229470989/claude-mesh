@@ -1,4 +1,4 @@
-# team-bus-mcp 任务拆分文档
+# claude-mesh 任务拆分文档
 
 > 版本：v0.1 (draft)
 > 日期：2026-04-23
@@ -57,12 +57,12 @@
 **目标**：搭建 Python 项目骨架，确保 `uv`/`pip` 可安装运行。
 
 **交付物**：
-- `team-bus-mcp/pyproject.toml`（使用 hatch 构建，entry_points 暴露 `team-bus` CLI）
-- `team-bus-mcp/README.md`（占位 + 快速开始章节）
-- `team-bus-mcp/.gitignore`
-- `team-bus-mcp/src/team_bus_mcp/__init__.py`（版本号）
-- `team-bus-mcp/src/team_bus_mcp/cli/main.py`（argparse 框架，暂时只实现 `team-bus --version`）
-- `team-bus-mcp/tests/` 目录 + 空 `conftest.py`
+- `claude-mesh/pyproject.toml`（使用 hatch 构建，entry_points 暴露 `team-bus` CLI）
+- `claude-mesh/README.md`（占位 + 快速开始章节）
+- `claude-mesh/.gitignore`
+- `claude-mesh/src/claude_mesh/__init__.py`（版本号）
+- `claude-mesh/src/claude_mesh/cli/main.py`（argparse 框架，暂时只实现 `claude-mesh --version`）
+- `claude-mesh/tests/` 目录 + 空 `conftest.py`
 
 **依赖包** (pin 大版本)：
 ```
@@ -78,7 +78,7 @@ rich >= 13.0       # CLI 输出美化
 
 **验收**：
 - [ ] `uv pip install -e .` 成功
-- [ ] `team-bus --version` 输出版本号
+- [ ] `claude-mesh --version` 输出版本号
 - [ ] `pytest` 能跑（空测试也行）
 
 ---
@@ -92,10 +92,10 @@ rich >= 13.0       # CLI 输出美化
 **目标**：实现 SQLite 存储层，提供异步 CRUD 接口。
 
 **交付物**：
-- `src/team_bus_mcp/storage/db.py` — SQLite 连接管理，初始化
-- `src/team_bus_mcp/storage/models.py` — Pydantic 模型：`Agent`、`Message`、`Task`
-- `src/team_bus_mcp/storage/migrations/001_init.sql` — 初始 schema（见 `ARCHITECTURE.md` §3）
-- `src/team_bus_mcp/storage/repo.py` — Repository 层：`AgentRepo`、`MessageRepo`、`TaskRepo`
+- `src/claude_mesh/storage/db.py` — SQLite 连接管理，初始化
+- `src/claude_mesh/storage/models.py` — Pydantic 模型：`Agent`、`Message`、`Task`
+- `src/claude_mesh/storage/migrations/001_init.sql` — 初始 schema（见 `ARCHITECTURE.md` §3）
+- `src/claude_mesh/storage/repo.py` — Repository 层：`AgentRepo`、`MessageRepo`、`TaskRepo`
   - 每个 Repo 提供 `create`、`get`、`list`、`update`、`delete`
 - `tests/test_storage.py` — 覆盖所有 Repo 的基础 CRUD
 
@@ -122,7 +122,7 @@ rich >= 13.0       # CLI 输出美化
 **目标**：实现从 yaml 文件加载角色定义、校验、热重载。
 
 **交付物**：
-- `src/team_bus_mcp/broker/role_registry.py`
+- `src/claude_mesh/broker/role_registry.py`
   - `class RoleRegistry`
   - `load_all()` — 扫描 `~/.team-bus/roles/*.yaml`
   - `get(name: str) -> Role | None`
@@ -130,9 +130,9 @@ rich >= 13.0       # CLI 输出美化
   - `reload()` — 文件变更后重新加载
   - `save(role: Role)` — 写回 yaml
   - `delete(name: str)`
-- `src/team_bus_mcp/schemas/role.schema.json`（对应 `ARCHITECTURE.md` §5）
-- `src/team_bus_mcp/broker/role_model.py` — Pydantic `Role` 模型
-- `src/team_bus_mcp/presets/` 下 9 个预设 yaml（见 REQUIREMENTS §3.4）
+- `src/claude_mesh/schemas/role.schema.json`（对应 `ARCHITECTURE.md` §5）
+- `src/claude_mesh/broker/role_model.py` — Pydantic `Role` 模型
+- `src/claude_mesh/presets/` 下 9 个预设 yaml（见 REQUIREMENTS §3.4）
 - 首次启动时自动 copy presets 到 `~/.team-bus/roles/`（由 `ensure_initialized()` 负责）
 - `tests/test_role_registry.py`
 
@@ -152,7 +152,7 @@ rich >= 13.0       # CLI 输出美化
 **目标**：实现消息的路由、存储、订阅、等待机制。
 
 **交付物**：
-- `src/team_bus_mcp/broker/message_broker.py`
+- `src/claude_mesh/broker/message_broker.py`
   - `class MessageBroker`
   - `async send(from_agent_id, to, type, subject, body, ...) -> Message`
     - 根据 `to` 参数解析目标 agents（role → agent_id 列表）
@@ -167,7 +167,7 @@ rich >= 13.0       # CLI 输出美化
     - 支持多个并发等待者
   - `async ack(agent_id, message_id)`
   - 内部事件总线：简单 `EventEmitter` 即可，暂不引入 redis/pub-sub 库
-- `src/team_bus_mcp/broker/events.py` — 事件定义与 emit
+- `src/claude_mesh/broker/events.py` — 事件定义与 emit
 - `tests/test_message_broker.py` — 至少覆盖：
   - 点对点发送
   - 多接收方（role 列表）
@@ -194,7 +194,7 @@ rich >= 13.0       # CLI 输出美化
 **目标**：实现 agent 注册、在线状态管理、自动过期。
 
 **交付物**：
-- `src/team_bus_mcp/broker/agent_registry.py`
+- `src/claude_mesh/broker/agent_registry.py`
   - `async register(role, capabilities, session_id) -> Agent`
     - 校验 role 存在
     - 写库
@@ -219,7 +219,7 @@ rich >= 13.0       # CLI 输出美化
 **目标**：实现任务 CRUD 与状态机。
 
 **交付物**：
-- `src/team_bus_mcp/broker/task_manager.py`
+- `src/claude_mesh/broker/task_manager.py`
   - `async create_task(...)`
   - `async update_task(task_id, state, blocked_reason=None)` — 校验状态转移合法性（见 REQUIREMENTS §3.7）
   - `async list_tasks(filter)`
@@ -243,8 +243,8 @@ rich >= 13.0       # CLI 输出美化
 **目标**：实现 MCP stdio server，暴露所有工具。
 
 **交付物**：
-- `src/team_bus_mcp/mcp_server/server.py` — 主入口
-- `src/team_bus_mcp/mcp_server/tools/` 下一个文件一个工具：
+- `src/claude_mesh/mcp_server/server.py` — 主入口
+- `src/claude_mesh/mcp_server/tools/` 下一个文件一个工具：
   - `register_agent.py`
   - `send_message.py`
   - `check_inbox.py`
@@ -286,7 +286,7 @@ rich >= 13.0       # CLI 输出美化
 **目标**：搭建 Next.js + Tailwind + shadcn/ui 项目。
 
 **交付物**：
-- `team-bus-mcp/web-dashboard/` 目录
+- `claude-mesh/web-dashboard/` 目录
 - Next.js 15 App Router，TypeScript strict 开
 - Tailwind v4 + shadcn/ui 初始化
 - Zustand store 骨架
@@ -297,7 +297,7 @@ rich >= 13.0       # CLI 输出美化
   - 主色：`hsl(220, 90%, 56%)`
   - 背景：`hsl(220, 13%, 10%)`（深色）/ `hsl(0, 0%, 98%)`（浅色）
   - 字体：Inter（英文）+ 系统中文字体
-- 构建产物输出到 `../src/team_bus_mcp/web/dist/`
+- 构建产物输出到 `../src/claude_mesh/web/dist/`
 
 **验收**：
 - [ ] `npm run dev` 能起、`npm run build` 能成功产出静态资源
@@ -350,14 +350,14 @@ rich >= 13.0       # CLI 输出美化
 **目标**：为 Dashboard 提供 REST + WS 接口（ARCHITECTURE §6）。
 
 **交付物**：
-- `src/team_bus_mcp/api/app.py` — FastAPI app
-- `src/team_bus_mcp/api/routes/`：
+- `src/claude_mesh/api/app.py` — FastAPI app
+- `src/claude_mesh/api/routes/`：
   - `team.py` — GET /api/team
   - `messages.py` — GET /api/messages, GET /api/messages/:id
   - `tasks.py` — GET, PATCH /api/tasks/:id
   - `roles.py` — GET/POST/PUT/DELETE
   - `settings.py`
-- `src/team_bus_mcp/api/ws.py` — `/ws` endpoint，订阅内部 EventEmitter
+- `src/claude_mesh/api/ws.py` — `/ws` endpoint，订阅内部 EventEmitter
 - CORS：允许 `http://localhost:*`
 - 静态文件挂载：`/` 指向 `web/dist/`
 - `tests/test_api.py` — 基础 HTTP 冒烟 + WS 事件
@@ -365,7 +365,7 @@ rich >= 13.0       # CLI 输出美化
 **关键点**：
 - MCP Server 和 HTTP Server 同进程（共用 event loop）
 - `uvicorn` 起 HTTP，MCP stdio 走异步任务
-- 启动命令：`team-bus serve --port 51734`
+- 启动命令：`claude-mesh serve --port 51734`
 
 **验收**：
 - [ ] 所有 REST 路由通过 curl 测试可用
@@ -464,15 +464,15 @@ rich >= 13.0       # CLI 输出美化
 **目标**：完善 `team-bus` CLI。
 
 **交付物**：命令：
-- `team-bus serve [--port N] [--host H]` — 启动 MCP + HTTP
-- `team-bus mcp` — 仅启动 MCP stdio（供 Claude Code 调用）
-- `team-bus role list / add / edit / rm / export / import`
-- `team-bus init` — 显式触发初始化（幂等）
-- `team-bus doctor` — 自检（目录、DB、预设角色是否齐全）
-- `team-bus --version`
+- `claude-mesh serve [--port N] [--host H]` — 启动 MCP + HTTP
+- `claude-mesh mcp` — 仅启动 MCP stdio（供 Claude Code 调用）
+- `claude-mesh role list / add / edit / rm / export / import`
+- `claude-mesh init` — 显式触发初始化（幂等）
+- `claude-mesh doctor` — 自检（目录、DB、预设角色是否齐全）
+- `claude-mesh --version`
 
 **验收**：
-- [ ] `team-bus --help` 输出清晰
+- [ ] `claude-mesh --help` 输出清晰
 - [ ] 所有子命令 happy path 通过
 
 ---
@@ -483,7 +483,7 @@ rich >= 13.0       # CLI 输出美化
 **依赖**：T08 (web build), T16
 **预计工时**：1 天
 
-**目标**：打包到 PyPI，用户可 `uvx team-bus-mcp` 直接运行。
+**目标**：打包到 PyPI，用户可 `uvx claude-mesh` 直接运行。
 
 **交付物**：
 - `pyproject.toml` 完善：classifiers、license、URLs、description
@@ -493,7 +493,7 @@ rich >= 13.0       # CLI 输出美化
 - LICENSE（MIT）
 
 **验收**：
-- [ ] `uvx --from . team-bus-mcp serve` 一键启动成功
+- [ ] `uvx --from . claude-mesh serve` 一键启动成功
 - [ ] wheel 文件大小 < 5 MB
 - [ ] 在干净的 Windows / macOS / Linux 各跑通一次
 
@@ -582,6 +582,6 @@ T01 ──┬── T02 ──┬── T04 ──┬── T07 ──┐
 - [ ] 所有 P0 任务完成
 - [ ] 4 个 Claude Code 窗口能组 team 跑通 REQUIREMENTS §2 的场景 A
 - [ ] Dashboard 5 个核心页面全部可用
-- [ ] `uvx team-bus-mcp serve` 一键启动
+- [ ] `uvx claude-mesh serve` 一键启动
 - [ ] README 有 GIF 演示
 - [ ] 在 3 个平台测试通过（Win/macOS/Linux）

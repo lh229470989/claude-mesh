@@ -1,8 +1,8 @@
-"""Basic tests for team-bus-mcp."""
+"""Basic tests for claude-mesh."""
 
 from __future__ import annotations
 
-from team_bus_mcp import __version__
+from claude_mesh import __version__
 
 
 def test_version() -> None:

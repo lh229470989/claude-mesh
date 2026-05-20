@@ -9,15 +9,15 @@ from pathlib import Path
 import pytest
 import pytest_asyncio
 
-from team_bus_mcp.broker.message_broker import MessageBroker
-from team_bus_mcp.broker.task_manager import (
+from claude_mesh.broker.message_broker import MessageBroker
+from claude_mesh.broker.task_manager import (
     InvalidStateTransitionError,
     TaskManager,
     TASK_TRANSITIONS,
 )
-from team_bus_mcp.storage.db import init_db
-from team_bus_mcp.storage.models import TaskPriority, TaskStatus
-from team_bus_mcp.storage.repo import AgentRepo, TaskRepo
+from claude_mesh.storage.db import init_db
+from claude_mesh.storage.models import TaskPriority, TaskStatus
+from claude_mesh.storage.repo import AgentRepo, TaskRepo
 
 
 @pytest_asyncio.fixture

@@ -1,10 +1,10 @@
 # Quick Start Guide
 
-Get team-bus-mcp running in 5 minutes.
+Get claude-mesh running in 5 minutes.
 
 ## 方式一：下载 .exe 直接运行（推荐）
 
-1. 从 Release 页面下载 `team-bus.exe`
+1. 从 Release 页面下载 `claude-mesh.exe`
 2. 双击运行
 3. 浏览器打开 **http://localhost:51734**
 
@@ -13,20 +13,20 @@ Get team-bus-mcp running in 5 minutes.
 ```bash
 pip install pyinstaller
 python build-exe.py
-dist\team-bus\team-bus.exe serve --port 51734
+dist\team-bus\claude-mesh.exe serve --port 51734
 ```
 
 ## 方式三：pip 安装后运行
 
 ```bash
 pip install -e .
-python -m team_bus_mcp.cli.main serve --port 51734
+python -m claude_mesh.cli.main serve --port 51734
 ```
 
 ## Initialize（首次只需运行一次）
 
 ```bash
-python -m team_bus_mcp.cli.main init
+python -m claude_mesh.cli.main init
 ```
 
 This creates configuration in `~/.team-bus/`.
@@ -34,12 +34,12 @@ This creates configuration in `~/.team-bus/`.
 ## 启动服务器
 
 ```bash
-python -m team_bus_mcp.cli.main serve --port 51734
+python -m claude_mesh.cli.main serve --port 51734
 ```
 
 You should see:
 ```
-Starting team-bus server on 0.0.0.0:51734...
+Starting claude-mesh server on 0.0.0.0:51734...
 ```
 
 ## 打开 Dashboard
@@ -101,13 +101,13 @@ Using MCP Inspector or an MCP client:
 
 - Read [ROLES_GUIDE.md](ROLES_GUIDE.md) to customize roles
 - Check the API docs in README.md
-- Run `team-bus doctor` to verify setup
+- Run `claude-mesh doctor` to verify setup
 
 ## Troubleshooting
 
 **Server won't start:**
 ```bash
-python -m team_bus_mcp.cli.main doctor
+python -m claude_mesh.cli.main doctor
 ```
 
 **Can't connect:**
@@ -119,7 +119,7 @@ python -m team_bus_mcp.cli.main doctor
 - Check heartbeat timeout (5 minutes default)
 
 **`team-bus: command not found`:**
-这是正常的。用 `python -m team_bus_mcp.cli.main` 代替：
+这是正常的。用 `python -m claude_mesh.cli.main` 代替：
 ```bash
-python -m team_bus_mcp.cli.main serve --port 51734
+python -m claude_mesh.cli.main serve --port 51734
 ```

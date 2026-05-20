@@ -1,5 +1,5 @@
 [project]
-name = "team-bus-mcp"
+name = "claude-mesh"
 version = "0.1.0"
 description = "Multi-agent communication hub for Claude Code collaboration"
 readme = "README.md"
@@ -35,12 +35,12 @@ dependencies = [
 ]
 
 [project.scripts]
-team-bus = "team_bus_mcp.cli.main:cli"
+claude-mesh = "claude_mesh.cli.main:cli"
 
 [project.urls]
-Homepage = "https://github.com/team-bus-mcp/team-bus-mcp"
-Repository = "https://github.com/team-bus-mcp/team-bus-mcp"
-Documentation = "https://github.com/team-bus-mcp/team-bus-mcp#readme"
+Homepage = "https://github.com/claude-mesh/claude-mesh"
+Repository = "https://github.com/claude-mesh/claude-mesh"
+Documentation = "https://github.com/claude-mesh/claude-mesh#readme"
 
 [build-system]
 requires = ["setuptools>=68.0"]

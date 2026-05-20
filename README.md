@@ -1,4 +1,4 @@
-# team-bus-mcp
+# claude-mesh
 
 Multi-agent communication hub for Claude Code collaboration.
 
@@ -19,10 +19,10 @@ Multi-agent communication hub for Claude Code collaboration.
 
 ```bash
 # 方式一：直接运行（推荐）
-python -m team_bus_mcp.cli.main serve --port 51734
+python -m claude_mesh.cli.main serve --port 51734
 
 # 方式二：下载 .exe 后双击运行
-team-bus.exe serve --port 51734
+claude-mesh.exe serve --port 51734
 ```
 
 Dashboard 地址：**http://localhost:51734**
@@ -34,9 +34,9 @@ Dashboard 地址：**http://localhost:51734**
 ```json
 {
   "mcpServers": {
-    "team-bus": {
+    "claude-mesh": {
       "command": "python",
-      "args": ["-m", "team_bus_mcp.cli.main", "mcp"]
+      "args": ["-m", "claude_mesh.cli.main", "mcp"]
     }
   }
 }
@@ -47,22 +47,22 @@ Windows 用户如果装了虚拟环境，改用完整路径：
 ```json
 {
   "mcpServers": {
-    "team-bus": {
-      "command": "C:\\Users\\YOUR_NAME\\project\\team-bus-mcp\\.venv\\Scripts\\python.exe",
-      "args": ["-m", "team_bus_mcp.cli.main", "mcp"]
+    "claude-mesh": {
+      "command": "C:\\Users\\YOUR_NAME\\project\\claude-mesh\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "claude_mesh.cli.main", "mcp"]
     }
   }
 }
 ```
 
-配置后重启 Claude Code，输入 `/mcp` 或在对话中说 "用 team-bus" 即可调用。
+配置后重启 Claude Code，输入 `/mcp` 或在对话中说 "用 claude-mesh" 即可调用。
 
 ### 3. 每个窗口注册自己的 Agent
 
 每个 Claude Code 窗口对应一个独立的 MCP server 进程。首次使用时需要在该窗口注册一次：
 
 ```
-用 team-bus 注册 agent_id=alice, role=architect
+用 claude-mesh 注册 agent_id=alice, role=architect
 ```
 
 注册成功后，该窗口自动绑定到这个 agent，后续调用可省略 `session_id` 参数。
@@ -89,26 +89,26 @@ Windows 用户如果装了虚拟环境，改用完整路径：
 **窗口 A（alice）发消息给窗口 B（bob）：**
 
 ```
-用 team-bus 的 send_message 给 bob 发消息，content="帮我 review 一下 PR #123"
+用 claude-mesh 的 send_message 给 bob 发消息，content="帮我 review 一下 PR #123"
 ```
 
 **窗口 B（bob）查收：**
 
 ```
-用 team-bus 的 check_inbox 查看收件箱
-用 team-bus 的 check_inbox 只看未读消息，unread_only=true
+用 claude-mesh 的 check_inbox 查看收件箱
+用 claude-mesh 的 check_inbox 只看未读消息，unread_only=true
 ```
 
 **回复消息：**
 
 ```
-用 team-bus 的 reply 回复消息 [MESSAGE_ID]，content="review 完了，有 2 个 comment"
+用 claude-mesh 的 reply 回复消息 [MESSAGE_ID]，content="review 完了，有 2 个 comment"
 ```
 
 **等待消息（阻塞直到收到）：**
 
 ```
-用 team-bus 的 wait_for_message 等待来自 alice 的消息，timeout_sec=60
+用 claude-mesh 的 wait_for_message 等待来自 alice 的消息，timeout_sec=60
 ```
 
 ### 任务管理
@@ -116,21 +116,21 @@ Windows 用户如果装了虚拟环境，改用完整路径：
 **创建任务：**
 
 ```
-用 team-bus 的 create_task 创建任务 "实现用户登录 API"，assignee_id="bob"，priority="high"
+用 claude-mesh 的 create_task 创建任务 "实现用户登录 API"，assignee_id="bob"，priority="high"
 ```
 
 **查看任务：**
 
 ```
-用 team-bus 的 list_tasks 查看分配给 bob 的任务
-用 team-bus 的 list_tasks 查看状态为 in_progress 的任务
+用 claude-mesh 的 list_tasks 查看分配给 bob 的任务
+用 claude-mesh 的 list_tasks 查看状态为 in_progress 的任务
 ```
 
 **更新状态：**
 
 ```
-用 team-bus 的 update_task 更新任务 [TASK_ID]，status="in_progress"
-用 team-bus 的 update_task 更新任务 [TASK_ID]，status="done"
+用 claude-mesh 的 update_task 更新任务 [TASK_ID]，status="in_progress"
+用 claude-mesh 的 update_task 更新任务 [TASK_ID]，status="done"
 ```
 
 任务状态流转：
@@ -144,8 +144,8 @@ pending → in_progress → done
 ### 技能系统
 
 ```
-用 team-bus 的 list_skills 列出所有技能
-用 team-bus 的 get_skill 获取 code_review 的详细说明
+用 claude-mesh 的 list_skills 列出所有技能
+用 claude-mesh 的 get_skill 获取 code_review 的详细说明
 ```
 
 内置技能：
@@ -160,15 +160,15 @@ pending → in_progress → done
 ### 定时任务
 
 ```
-用 team-bus 的 create_schedule 创建定时任务，name="每日健康检查"，
+用 claude-mesh 的 create_schedule 创建定时任务，name="每日健康检查"，
     interval_seconds=86400，
     action_type="create_task"，
     action_data={"title":"健康检查","description":"检查所有服务状态","created_by":"system"}
 ```
 
 ```
-用 team-bus 的 list_schedules 查看定时任务
-用 team-bus 的 delete_schedule 删除定时任务 [SCHEDULE_ID]
+用 claude-mesh 的 list_schedules 查看定时任务
+用 claude-mesh 的 delete_schedule 删除定时任务 [SCHEDULE_ID]
 ```
 
 ### 审批流
@@ -176,7 +176,7 @@ pending → in_progress → done
 **创建审批：**
 
 ```
-用 team-bus 的 request_approval 为任务 [TASK_ID] 创建审批，
+用 claude-mesh 的 request_approval 为任务 [TASK_ID] 创建审批，
     approver_role="architect"，
     reason="需要架构师确认这个设计方案"
 ```
@@ -184,14 +184,14 @@ pending → in_progress → done
 **审批决定：**
 
 ```
-用 team-bus 的 decide_approval 审批 [APPROVAL_ID]，approved=true，reason="方案可行"
-用 team-bus 的 decide_approval 审批 [APPROVAL_ID]，approved=false，reason="需要补充测试"
+用 claude-mesh 的 decide_approval 审批 [APPROVAL_ID]，approved=true，reason="方案可行"
+用 claude-mesh 的 decide_approval 审批 [APPROVAL_ID]，approved=false，reason="需要补充测试"
 ```
 
 **查看审批：**
 
 ```
-用 team-bus 的 list_approvals 查看 pending 的审批
+用 claude-mesh 的 list_approvals 查看 pending 的审批
 ```
 
 > 审批被拒绝时，关联任务会自动变为 `blocked` 状态。
@@ -210,19 +210,19 @@ pending → in_progress → done
 **步骤 1：窗口 1 注册 alice**
 
 ```
-用 team-bus 的 register_agent 注册 agent_id=alice, role=frontend
+用 claude-mesh 的 register_agent 注册 agent_id=alice, role=frontend
 ```
 
 **步骤 2：窗口 2 注册 bob**
 
 ```
-用 team-bus 的 register_agent 注册 agent_id=bob, role=backend
+用 claude-mesh 的 register_agent 注册 agent_id=bob, role=backend
 ```
 
 **步骤 3：alice 创建任务分配给 bob**
 
 ```
-用 team-bus 的 create_task 创建任务 "实现登录 API"，
+用 claude-mesh 的 create_task 创建任务 "实现登录 API"，
     description="POST /api/login，支持邮箱+密码登录"，
     assignee_id="bob"，
     priority="high"
@@ -231,39 +231,39 @@ pending → in_progress → done
 **步骤 4：bob 查看任务**
 
 ```
-用 team-bus 的 list_tasks 查看分配给我的任务
+用 claude-mesh 的 list_tasks 查看分配给我的任务
 ```
 
 **步骤 5：bob 开始处理**
 
 ```
-用 team-bus 的 update_task 更新任务 [TASK_ID]，status="in_progress"
+用 claude-mesh 的 update_task 更新任务 [TASK_ID]，status="in_progress"
 ```
 
 **步骤 6：bob 有问题，给 alice 发消息**
 
 ```
-用 team-bus 的 send_message 给 alice 发消息，
+用 claude-mesh 的 send_message 给 alice 发消息，
     content="登录 API 需要支持 OAuth 吗？"
 ```
 
 **步骤 7：alice 查收并回复**
 
 ```
-用 team-bus 的 check_inbox 查看收件箱
-用 team-bus 的 reply 回复消息 [MESSAGE_ID]，content="先不支持，第一期用密码登录即可"
+用 claude-mesh 的 check_inbox 查看收件箱
+用 claude-mesh 的 reply 回复消息 [MESSAGE_ID]，content="先不支持，第一期用密码登录即可"
 ```
 
 **步骤 8：bob 完成任务**
 
 ```
-用 team-bus 的 update_task 更新任务 [TASK_ID]，status="done"
+用 claude-mesh 的 update_task 更新任务 [TASK_ID]，status="done"
 ```
 
 **步骤 9：alice 查看状态**
 
 ```
-用 team-bus 的 list_tasks 查看状态为 done 的任务
+用 claude-mesh 的 list_tasks 查看状态为 done 的任务
 ```
 
 ---
@@ -272,20 +272,20 @@ pending → in_progress → done
 
 ```bash
 # 启动服务器（含 Dashboard）
-python -m team_bus_mcp.cli.main serve --port 51734
+python -m claude_mesh.cli.main serve --port 51734
 
 # 启动 MCP server（供 Claude Code 调用）
-python -m team_bus_mcp.cli.main mcp
+python -m claude_mesh.cli.main mcp
 
 # 初始化数据库（首次运行）
-python -m team_bus_mcp.cli.main init
+python -m claude_mesh.cli.main init
 
 # 诊断检查
-python -m team_bus_mcp.cli.main doctor
+python -m claude_mesh.cli.main doctor
 
 # 管理角色
-python -m team_bus_mcp.cli.main role list
-python -m team_bus_mcp.cli.main role add myrole --description "My role"
+python -m claude_mesh.cli.main role list
+python -m claude_mesh.cli.main role add myrole --description "My role"
 ```
 
 ---

@@ -1,6 +1,6 @@
 # Custom Roles Guide
 
-Learn how to create and manage custom roles for team-bus-mcp.
+Learn how to create and manage custom roles for claude-mesh.
 
 ## What is a Role?
 
@@ -34,7 +34,7 @@ onboarding_prompt: |
 ### Method 1: CLI
 
 ```bash
-team-bus role add myrole \
+claude-mesh role add myrole \
   --icon "🤖" \
   --color "#FF5733" \
   --description "My custom role"
@@ -92,13 +92,13 @@ The `pattern` field filters messages by content:
 ### Export
 
 ```bash
-team-bus role export architect --output architect.yaml
+claude-mesh role export architect --output architect.yaml
 ```
 
 ### Import
 
 ```bash
-team-bus role import architect.yaml
+claude-mesh role import architect.yaml
 ```
 
 ## Modifying Preset Roles
@@ -107,19 +107,19 @@ Don't edit preset files directly. Instead:
 
 1. Export the preset:
    ```bash
-   team-bus role export architect
+   claude-mesh role export architect
    ```
 
 2. Edit the exported file
 
 3. Delete the preset:
    ```bash
-   team-bus role rm architect
+   claude-mesh role rm architect
    ```
 
 4. Import your modified version:
    ```bash
-   team-bus role import architect.yaml
+   claude-mesh role import architect.yaml
    ```
 
 ## Best Practices
@@ -162,7 +162,7 @@ onboarding_prompt: |
 **Role not loading:**
 - Check YAML syntax (use quotes for special chars)
 - Verify `name` matches filename
-- Run `team-bus doctor` for diagnostics
+- Run `claude-mesh doctor` for diagnostics
 
 **Messages not received:**
 - Check subscription rules match message type
